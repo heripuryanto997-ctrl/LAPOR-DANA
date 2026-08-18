@@ -249,6 +249,13 @@ export default function App() {
     showToast('Akun pengguna berhasil dihapus.', 'info');
   };
 
+  // Enforce role-based view restrictions
+  useEffect(() => {
+    if (currentUser?.role === 'umum' && activePage !== 'dashboard') {
+      setActivePage('dashboard');
+    }
+  }, [currentUser, activePage]);
+
   // If not logged in, render the Login View
   if (!currentUser) {
     return (
@@ -292,7 +299,11 @@ export default function App() {
       <Sidebar
         activePage={activePage}
         setActivePage={(page) => {
-          setActivePage(page);
+          if (currentUser.role === 'umum' && page !== 'dashboard') {
+            setActivePage('dashboard');
+          } else {
+            setActivePage(page);
+          }
           setIsSidebarOpen(false);
         }}
         userRole={currentUser.role}
@@ -435,6 +446,7 @@ export default function App() {
         <DetailTransaksiModal
           item={detailModalItem}
           pengaturan={pengaturan}
+          userRole={currentUser.role}
           onClose={() => setDetailModalItem(null)}
           onEdit={(item) => {
             setDetailModalItem(null);

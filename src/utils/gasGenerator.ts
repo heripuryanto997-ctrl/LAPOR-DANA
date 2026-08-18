@@ -38,6 +38,7 @@ function initSpreadsheet() {
     sheetUsers.appendRow(['ID', 'Nama', 'Username', 'Password', 'Role', 'Status', 'CreatedAt']);
     sheetUsers.appendRow(['USR-001', 'Administrator Utama', 'admin', 'admin123', 'admin', 'aktif', new Date()]);
     sheetUsers.appendRow(['USR-002', 'Petugas Loket', 'petugas', 'petugas123', 'petugas', 'aktif', new Date()]);
+    sheetUsers.appendRow(['USR-004', 'Pengguna Umum (Viewer)', 'umum', 'umum123', 'umum', 'aktif', new Date()]);
   }
 
   // Sheet JenisPenerimaan
@@ -83,10 +84,10 @@ function initSpreadsheet() {
       'Website', 'NamaPimpinan', 'NIPPimpinan', 'Jabatan', 'Kota'
     ]);
     sheetPengaturan.appendRow([
-      'BADAN PENGELOLA KEUANGAN', '', 'Jl. Merdeka No. 45', '(021) 555-0199',
+      'SISTEM PENERIMAAN KEUANGAN', '', 'Jl. Merdeka No. 45', '(021) 555-0199',
       'keuangan@instansi.go.id', 'https://keuangan.instansi.go.id',
       'Drs. H. Bambang Suryono, M.Si.', '19740512 199803 1 004',
-      'Kepala Badan Keuangan', 'Jakarta'
+      'Kepala Bagian Keuangan', 'Jakarta'
     ]);
   }
 }

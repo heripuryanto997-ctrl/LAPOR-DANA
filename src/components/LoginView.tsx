@@ -4,11 +4,8 @@ import {
   User as UserIcon,
   Eye,
   EyeOff,
-  Building2,
-  Shield,
   ArrowRight,
   AlertCircle,
-  CheckCircle2,
 } from 'lucide-react';
 import { User, Pengaturan } from '../types';
 
@@ -25,8 +22,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
   users,
   pengaturan,
 }) => {
-  const [username, setUsername] = useState<string>('admin');
-  const [password, setPassword] = useState<string>('admin123');
+  const [username, setUsername] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
@@ -70,12 +67,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
     }, 400);
   };
 
-  const handleQuickLogin = (uname: string, pass: string) => {
-    setUsername(uname);
-    setPassword(pass);
-    setErrorMsg('');
-  };
-
   return (
     <div className="min-h-screen bg-[#0f172a] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden text-slate-100">
       {/* Subtle blue background glow */}
@@ -97,7 +88,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
             )}
           </div>
           <h2 className="text-xl font-black tracking-tight text-white uppercase">
-            FINANSA PRO
+            LAPOR DANA
           </h2>
           <p className="mt-1 text-xs text-slate-400">
             {pengaturan.namaInstansi || 'Sistem Laporan Penerimaan Keuangan'}
@@ -199,60 +190,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Credentials */}
-          <div className="mt-6 pt-5 border-t border-slate-100 text-xs">
-            <p className="font-bold text-slate-500 uppercase tracking-wider text-[11px] mb-2.5 flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-blue-600" />
-              Pilihan Akun Demo (Klik untuk mengisi):
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'admin123')}
-                className={`p-2.5 rounded-xl border text-left transition-all ${
-                  username === 'admin'
-                    ? 'border-blue-600 bg-blue-50/80 text-blue-900 font-bold'
-                    : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold">Admin</span>
-                  {username === 'admin' && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                  )}
-                </div>
-                <p className="text-[10px] text-slate-500 font-mono mt-0.5">
-                  admin / admin123
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('petugas', 'petugas123')}
-                className={`p-2.5 rounded-xl border text-left transition-all ${
-                  username === 'petugas'
-                    ? 'border-blue-600 bg-blue-50/80 text-blue-900 font-bold'
-                    : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold">Petugas</span>
-                  {username === 'petugas' && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                  )}
-                </div>
-                <p className="text-[10px] text-slate-500 font-mono mt-0.5">
-                  petugas / petugas123
-                </p>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Footer info */}
         <p className="mt-6 text-center text-xs text-slate-500">
-          FINANSA PRO • Sistem Laporan Penerimaan Keuangan Terintegrasi
+          LAPOR DANA • Sistem Laporan Penerimaan Keuangan Terintegrasi
         </p>
       </div>
     </div>

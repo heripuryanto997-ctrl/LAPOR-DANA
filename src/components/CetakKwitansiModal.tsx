@@ -91,7 +91,7 @@ export const CetakKwitansiModal: React.FC<CetakKwitansiModalProps> = ({
             )}
             <div className="flex-1 text-center sm:text-left">
               <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 leading-tight">
-                {pengaturan.namaInstansi || 'BADAN PENGELOLA KEUANGAN & ASET'}
+                {pengaturan.namaInstansi || 'SISTEM PENERIMAAN KEUANGAN'}
               </h2>
               <p className="text-[11px] text-slate-700 font-medium leading-tight mt-0.5">
                 {pengaturan.alamat || 'Jl. Perkantoran No. 12, Kompleks Pusat Pemerintahan'}

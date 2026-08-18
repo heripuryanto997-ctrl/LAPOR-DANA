@@ -536,7 +536,7 @@ export const InputPenerimaanView: React.FC<InputPenerimaanViewProps> = ({
             <div className="mt-4 p-5 rounded-xl border border-slate-200 bg-slate-50/60 font-sans text-xs space-y-4">
               <div className="text-center pb-3 border-b border-slate-200">
                 <p className="font-bold text-slate-800 uppercase text-xs">
-                  {pengaturan.namaInstansi || 'BADAN PENGELOLA KEUANGAN'}
+                  {pengaturan.namaInstansi || 'SISTEM PENERIMAAN KEUANGAN'}
                 </p>
                 <p className="text-[10px] text-slate-500">
                   {pengaturan.alamat || 'Jl. Perkantoran Pemerintah'}

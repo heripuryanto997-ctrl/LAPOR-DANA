@@ -35,93 +35,107 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setIsSidebarOpen,
   onLogout,
 }) => {
-  const navItems = [
-    {
-      group: 'MENU UTAMA',
-      items: [
+  const navItems = userRole === 'umum'
+    ? [
         {
-          id: 'dashboard' as ActivePage,
-          label: 'Dashboard',
-          icon: LayoutDashboard,
-          iconSymbol: '⬚',
+          group: 'MENU UTAMA',
+          items: [
+            {
+              id: 'dashboard' as ActivePage,
+              label: 'Dashboard',
+              icon: LayoutDashboard,
+              iconSymbol: '⬚',
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          group: 'MENU UTAMA',
+          items: [
+            {
+              id: 'dashboard' as ActivePage,
+              label: 'Dashboard',
+              icon: LayoutDashboard,
+              iconSymbol: '⬚',
+            },
+            {
+              id: 'input' as ActivePage,
+              label: 'Input Penerimaan',
+              icon: PlusCircle,
+              iconSymbol: '📥',
+              highlight: true,
+            },
+            {
+              id: 'data' as ActivePage,
+              label: 'Data Penerimaan',
+              icon: ReceiptText,
+              iconSymbol: '📋',
+            },
+          ],
         },
         {
-          id: 'input' as ActivePage,
-          label: 'Input Penerimaan',
-          icon: PlusCircle,
-          iconSymbol: '📥',
-          highlight: true,
+          group: 'MASTER DATA',
+          items: [
+            {
+              id: 'jenis' as ActivePage,
+              label: 'Jenis Penerimaan',
+              icon: Tags,
+              iconSymbol: '📁',
+            },
+            {
+              id: 'sumber' as ActivePage,
+              label: 'Sumber Penerimaan',
+              icon: Users,
+              iconSymbol: '👥',
+            },
+          ],
         },
         {
-          id: 'data' as ActivePage,
-          label: 'Data Penerimaan',
-          icon: ReceiptText,
-          iconSymbol: '📋',
-        },
-      ],
-    },
-    {
-      group: 'MASTER DATA',
-      items: [
-        {
-          id: 'jenis' as ActivePage,
-          label: 'Jenis Penerimaan',
-          icon: Tags,
-          iconSymbol: '📁',
-        },
-        {
-          id: 'sumber' as ActivePage,
-          label: 'Sumber Penerimaan',
-          icon: Users,
-          iconSymbol: '👥',
-        },
-      ],
-    },
-    {
-      group: 'LAPORAN & KAS',
-      items: [
-        {
-          id: 'laporan' as ActivePage,
-          label: 'Laporan Penerimaan',
-          icon: FileSpreadsheet,
-          iconSymbol: '📊',
+          group: 'LAPORAN & KAS',
+          items: [
+            {
+              id: 'laporan' as ActivePage,
+              label: 'Laporan Penerimaan',
+              icon: FileSpreadsheet,
+              iconSymbol: '📊',
+            },
+            {
+              id: 'rekap' as ActivePage,
+              label: 'Rekap Bulanan & Tren',
+              icon: BarChart3,
+              iconSymbol: '📈',
+            },
+            {
+              id: 'kas' as ActivePage,
+              label: 'Buku Kas Umum (BKU)',
+              icon: Wallet,
+              iconSymbol: '💳',
+            },
+          ],
         },
         {
-          id: 'rekap' as ActivePage,
-          label: 'Rekap Bulanan & Tren',
-          icon: BarChart3,
-          iconSymbol: '📈',
+          group: 'PENGATURAN',
+          items: [
+            {
+              id: 'pengaturan' as ActivePage,
+              label: 'Pengaturan & GAS',
+              icon: Settings,
+              iconSymbol: '⚙️',
+            },
+            ...(userRole === 'admin'
+              ? [
+                  {
+                    id: 'users' as ActivePage,
+                    label: 'Manajemen User',
+                    icon: UserCog,
+                    iconSymbol: '🛡️',
+                  },
+                ]
+              : []),
+          ],
         },
-        {
-          id: 'kas' as ActivePage,
-          label: 'Buku Kas Umum (BKU)',
-          icon: Wallet,
-          iconSymbol: '💳',
-        },
-      ],
-    },
-    {
-      group: 'PENGATURAN',
-      items: [
-        {
-          id: 'pengaturan' as ActivePage,
-          label: 'Pengaturan & GAS',
-          icon: Settings,
-          iconSymbol: '⚙️',
-        },
-        ...(userRole === 'admin'
-          ? [
-              {
-                id: 'users' as ActivePage,
-                label: 'Manajemen User',
-                icon: UserCog,
-                iconSymbol: '🛡️',
-              },
-            ]
-          : []),
-      ],
-    },
-  ];
+      ];
 
   return (
     <>
@@ -141,15 +155,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        {/* Sidebar Header Brand (FINANSA PRO Style) */}
+        {/* Sidebar Header Brand (LAPOR DANA) */}
         <div className="p-5 border-b border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center font-black text-white text-base shadow-md shadow-blue-500/20">
-              {pengaturan.namaInstansi ? pengaturan.namaInstansi.charAt(0).toUpperCase() : 'K'}
+              {pengaturan.namaInstansi ? pengaturan.namaInstansi.charAt(0).toUpperCase() : 'L'}
             </div>
             <div className="min-w-0">
               <span className="font-bold text-white tracking-tight text-base block truncate">
-                FINANSA PRO
+                LAPOR DANA
               </span>
               <p className="text-[10px] text-slate-400 font-mono leading-none truncate">
                 {pengaturan.namaInstansi || 'Sistem Keuangan'}
@@ -171,7 +185,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-blue-400" />
               <span className="text-[11px] font-semibold text-slate-200 uppercase tracking-wider">
-                {userRole === 'admin' ? 'Super Admin' : 'Petugas Kasir'}
+                {userRole === 'admin'
+                  ? 'Super Admin'
+                  : userRole === 'petugas'
+                  ? 'Petugas Kasir'
+                  : 'Pengguna Umum'}
               </span>
             </div>
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -235,14 +253,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-xs font-bold text-white shrink-0">
-                {userRole === 'admin' ? 'AD' : 'PT'}
+                {userRole === 'admin' ? 'AD' : userRole === 'petugas' ? 'PT' : 'UM'}
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-white truncate">
-                  {userRole === 'admin' ? 'Admin Pengelola' : 'Petugas Loket'}
+                  {userRole === 'admin' ? 'Admin Pengelola' : userRole === 'petugas' ? 'Petugas Loket' : 'Pengguna Umum'}
                 </p>
                 <p className="text-[10px] text-slate-400 truncate">
-                  {userRole === 'admin' ? 'Super Admin' : 'Operator'}
+                  {userRole === 'admin' ? 'Super Admin' : userRole === 'petugas' ? 'Operator' : 'Viewer (Hanya Lihat)'}
                 </p>
               </div>
             </div>

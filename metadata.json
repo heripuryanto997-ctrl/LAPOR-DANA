@@ -1,5 +1,5 @@
 {
-  "name": "Aplikasi Laporan Penerimaan Keuangan",
+  "name": "LAPOR DANA",
   "description": "Sistem informasi pengelolaan, pencatatan, dan pelaporan penerimaan keuangan instansi lengkap dengan cetak kwitansi, rekap kas, ekspor data, dan manajemen pengguna.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

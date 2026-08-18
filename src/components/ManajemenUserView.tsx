@@ -236,10 +236,16 @@ export const ManajemenUserView: React.FC<ManajemenUserViewProps> = ({
                       className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                         user.role === 'admin'
                           ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                          : 'bg-blue-50 text-blue-700 border border-blue-200'
+                          : user.role === 'petugas'
+                          ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                          : 'bg-slate-100 text-slate-700 border border-slate-200'
                       }`}
                     >
-                      {user.role === 'admin' ? 'ADMINISTRATOR' : 'PETUGAS KASIR'}
+                      {user.role === 'admin'
+                        ? 'ADMINISTRATOR'
+                        : user.role === 'petugas'
+                        ? 'PETUGAS KASIR'
+                        : 'PENGGUNA UMUM (VIEWER)'}
                     </span>
                   </td>
                   <td className="py-3 px-4 text-center">
@@ -375,6 +381,7 @@ export const ManajemenUserView: React.FC<ManajemenUserViewProps> = ({
                   >
                     <option value="petugas">Petugas Kasir</option>
                     <option value="admin">Administrator</option>
+                    <option value="umum">Pengguna Umum (Hanya Dashboard)</option>
                   </select>
                 </div>
 

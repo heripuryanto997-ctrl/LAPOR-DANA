@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'petugas';
+export type UserRole = 'admin' | 'petugas' | 'umum';
 export type UserStatus = 'aktif' | 'nonaktif';
 
 export interface User {

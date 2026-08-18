@@ -189,7 +189,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {currentUser.nama}
               </p>
               <p className="text-[10px] text-slate-400 font-medium leading-none">
-                {currentUser.role === 'admin' ? 'Super Admin' : 'Petugas Kasir'}
+                {currentUser.role === 'admin'
+                  ? 'Super Admin'
+                  : currentUser.role === 'petugas'
+                  ? 'Petugas Kasir'
+                  : 'Pengguna Umum'}
               </p>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
@@ -201,7 +205,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <p className="font-bold text-slate-900">{currentUser.nama}</p>
                 <p className="text-[11px] text-slate-500 font-mono">@{currentUser.username}</p>
                 <span className="inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700">
-                  {currentUser.role}
+                  {currentUser.role === 'admin'
+                    ? 'ADMINISTRATOR'
+                    : currentUser.role === 'petugas'
+                    ? 'PETUGAS KASIR'
+                    : 'PENGGUNA UMUM (VIEWER)'}
                 </span>
               </div>
 

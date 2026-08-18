@@ -148,7 +148,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
                   required
                   value={formData.namaInstansi}
                   onChange={(e) => handleChange('namaInstansi', e.target.value)}
-                  placeholder="Contoh: BADAN PENGELOLA KEUANGAN & ASET DAERAH"
+                  placeholder="Contoh: DINAS / BADAN KEUANGAN DAERAH"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -281,7 +281,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
                       type="text"
                       value={formData.jabatan}
                       onChange={(e) => handleChange('jabatan', e.target.value)}
-                      placeholder="Kepala Badan Pengelola Keuangan"
+                      placeholder="Kepala Bagian Keuangan"
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"
                     />
                   </div>

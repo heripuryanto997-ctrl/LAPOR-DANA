@@ -18,7 +18,7 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_PENGATURAN: Pengaturan = {
-  namaInstansi: 'BADAN PENGELOLA KEUANGAN & ASET DAERAH',
+  namaInstansi: 'SISTEM PENERIMAAN KEUANGAN',
   logo: '',
   alamat: 'Jl. Merdeka No. 45, Kompleks Perkantoran Pemerintah, Jakarta Pusat',
   telepon: '(021) 555-0199 / 555-0123',
@@ -26,7 +26,7 @@ const DEFAULT_PENGATURAN: Pengaturan = {
   website: 'https://keuangan.instansi.go.id',
   namaPimpinan: 'Drs. H. Bambang Suryono, M.Si.',
   nipPimpinan: '19740512 199803 1 004',
-  jabatan: 'Kepala Badan Pengelola Keuangan',
+  jabatan: 'Kepala Bagian Keuangan',
   namaBendahara: 'Siti Rahmawati, S.E., Ak.',
   nipBendahara: '19850920 200901 2 008',
   kota: 'Jakarta',
@@ -63,6 +63,15 @@ const DEFAULT_USERS: User[] = [
     role: 'petugas',
     status: 'aktif',
     createdAt: '2026-02-01 10:15:00',
+  },
+  {
+    id: 'USR-004',
+    nama: 'Pengguna Umum (Viewer)',
+    username: 'umum',
+    password: 'umum123',
+    role: 'umum',
+    status: 'aktif',
+    createdAt: '2026-02-15 08:00:00',
   },
 ];
 
@@ -366,7 +375,20 @@ export const storage = {
   getPengaturan(): Pengaturan {
     try {
       const data = localStorage.getItem(STORAGE_KEYS.PENGATURAN);
-      return data ? JSON.parse(data) : DEFAULT_PENGATURAN;
+      if (!data) return DEFAULT_PENGATURAN;
+      const parsed = JSON.parse(data) as Pengaturan;
+      // Auto-migrate old default texts
+      if (
+        parsed.namaInstansi === 'BADAN PENGELOLA KEUANGAN & ASET DAERAH' ||
+        parsed.namaInstansi === 'BADAN PENGELOLA KEUANGAN & ASET' ||
+        parsed.namaInstansi === 'BADAN PENGELOLA KEUANGAN'
+      ) {
+        parsed.namaInstansi = DEFAULT_PENGATURAN.namaInstansi;
+      }
+      if (parsed.jabatan === 'Kepala Badan Pengelola Keuangan') {
+        parsed.jabatan = DEFAULT_PENGATURAN.jabatan;
+      }
+      return parsed;
     } catch {
       return DEFAULT_PENGATURAN;
     }
@@ -379,7 +401,15 @@ export const storage = {
   getUsers(): User[] {
     try {
       const data = localStorage.getItem(STORAGE_KEYS.USERS);
-      return data ? JSON.parse(data) : DEFAULT_USERS;
+      let users: User[] = data ? JSON.parse(data) : DEFAULT_USERS;
+      // Ensure 'umum' role user is available
+      if (!users.some((u) => u.username === 'umum' || u.role === 'umum')) {
+        const defaultUmum = DEFAULT_USERS.find((u) => u.username === 'umum');
+        if (defaultUmum) {
+          users = [...users, defaultUmum];
+        }
+      }
+      return users;
     } catch {
       return DEFAULT_USERS;
     }
